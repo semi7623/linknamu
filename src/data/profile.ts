@@ -14,9 +14,9 @@ export type Profile = {
 
 // TODO: 본인 정보로 수정하세요.
 export const profile: Profile = {
-  name: "한 강희",
-  bio: "세계 최강 바이브코더",
-  avatar: "/profile.svg",
+  name: "한개발",
+  bio: "나는야 개발자 | 요즘에는 AI 개발때문에 미치겠어",
+  avatar: "https://placehold.co/208x208/orange/white/png",
 };
 
 export const links: LinkItem[] = [

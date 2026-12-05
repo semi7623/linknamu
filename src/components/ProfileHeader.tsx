@@ -12,7 +12,7 @@ export default function ProfileHeader({ profile }: { profile: Profile }) {
         preload
         className="h-44 w-44 rounded-full border-2 border-foreground/80 object-cover sm:h-52 sm:w-52"
       />
-      <h1 className="mt-10 text-lg font-semibold tracking-wide sm:text-xl">{profile.name}</h1>
+      <h1 className="mt-10 text-lg font-bold tracking-wide sm:text-xl">{profile.name}</h1>
       <p className="mt-2 text-base text-foreground/80">{profile.bio}</p>
     </header>
   );
