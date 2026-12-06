@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { links } from "@/data/profile";
 import { getDb, type ClickDoc } from "@/lib/mongodb";
 
@@ -32,6 +33,9 @@ export async function POST(request: Request) {
 
 /** 링크별 클릭 수 조회: GET /api/clicks */
 export async function GET() {
+  // cacheComponents 환경에서 빌드 시 프리렌더되지 않고, 매 요청마다 최신 값을 읽도록 합니다.
+  await connection();
+
   const db = await getDb();
   if (!db) {
     return Response.json({ error: "MONGODB_URI not set" }, { status: 503 });
@@ -42,5 +46,6 @@ export async function GET() {
 
   return Response.json(
     links.map((link) => ({ id: link.id, title: link.title, clicks: counts[link.id] ?? 0 })),
+    { headers: { "Cache-Control": "no-store" } },
   );
 }

@@ -13,7 +13,11 @@ export async function getDb() {
   if (!uri) return null;
 
   if (!globalForMongo._mongoClientPromise) {
-    globalForMongo._mongoClientPromise = new MongoClient(uri).connect();
+    globalForMongo._mongoClientPromise = new MongoClient(uri).connect().catch((err) => {
+      // 연결 실패가 캐시되어 이후 요청까지 계속 실패하지 않도록 초기화합니다.
+      globalForMongo._mongoClientPromise = undefined;
+      throw err;
+    });
   }
 
   const client = await globalForMongo._mongoClientPromise;
